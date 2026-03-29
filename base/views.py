@@ -25,7 +25,7 @@ def loginPage(request):
         return redirect('home')
 
     if request.method=='POST':
-        username=request.POST.get('username').lower()
+        username=request.POST.get('username','').lower()
         password=request.POST.get('password')
 
         try:
@@ -51,6 +51,7 @@ def logoutUser(request):
     return redirect('home')
 
 def registerPage(request):
+    page='register'
     form = UserCreationForm()
 
     if request.method=='POST':
@@ -64,7 +65,7 @@ def registerPage(request):
         else:
             messages.error(request,'An error occured during registration')
 
-    return render(request, 'base/login_register.html', {'form':form } )
+    return render(request, 'base/login_register.html', {'form':form,'page':page} )
 
 def home(request):
     q=request.GET.get('q') if request.GET.get('q')!=None else ''
